@@ -1,0 +1,6 @@
+{
+  "name": "mocking",
+  "description": "Laptop-only stand-ins (Print, Arduino.h, Stream, millis) for the native unit tests. Ignored by the ESP32 build.",
+  "frameworks": "*",
+  "platforms": "*"
+}
