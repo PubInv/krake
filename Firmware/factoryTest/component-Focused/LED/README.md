@@ -1,77 +1,79 @@
 # Krake manual LED diagnostic
 
 Standalone firmware for [issue #622](https://github.com/PubInv/krake/issues/622).
-It holds selected LEDs at a stable commanded level for brightness and electrical
-measurements. It does not modify or replace the standard factory test.
+Use it to hold any combination of the five alarm LEDs steadily ON during
+brightness and electrical measurements. The standard factory test is unchanged.
 
-## Hardware and safety
+## Hardware
 
-Pin mapping and active-HIGH polarity follow the existing FactoryTest_wMenu sketch.
+The command numbers follow the schematic net names, not the old LAMP1–LAMP5
+numbering.
 
-| Command ID | Output | GPIO | Notes |
-| --- | --- | --- | --- |
-| 1 | LAMP1 | 12 | ESP32 boot-strapping pin |
-| 2 | LAMP2 | 14 | Protected by default: may share DFPlayer BUSY |
-| 3 | LAMP3 | 27 | Shared with SPI CS |
-| 4 | LAMP4 | 26 | Shared with SPI SCK |
-| 5 | LAMP5 | 25 | Shared with SPI MISO |
-| 6 | LED_Status | 13 | Mute/status LED |
+| Command ID | Schematic net | ESP32 GPIO |
+| --- | --- | --- |
+| 0 | Light0 | 12 |
+| 1 | Light1 | 14 |
+| 2 | Light2 | 27 |
+| 3 | Light3 | 26 |
+| 4 | Light4 | 25 |
 
-Disconnect external SPI/loopback fixtures before running this test. Verify the
-board revision and LED polarity against the schematic before flashing. Confirm
-supply and LED-driver current limits before simultaneous illumination.
-GPIO14 is configured as an input with no pull-up by default; commands targeting
-it are rejected without changing any outputs. ALL applies only to controllable
-outputs. Enable LAMP2 by changing KRAKE_ENABLE_LAMP2 to 1 in platformio.ini
-only after verifying no other device drives GPIO14 on the specific hardware
-(or physically isolating the conflicting output). Never enable it merely
-because audio firmware is not running.
+References: [PWA_REV2 schematic](../../../../PWA_REV2/PWA_REV2.kicad_sch),
+[production GPIO definitions](../../GPAD_API/GPAD_API/GPAD_HAL.h), and
+[DFPlayer BUSY definition](../../GPAD_API/GPAD_API/DFPlayer.cpp).
+On PWA_REV2, DFPlayer BUSY is GPIO4, not GPIO14. All five alarm LED outputs
+are enabled. The mute/status LED on GPIO13 is outside this test and is not driven.
 
-All controllable LEDs are set LOW in setup; behavior before setup (including
-reset/boot strapping) is determined by hardware. No Wi-Fi, LCD, audio or SPI
+Verify the board revision, pin mapping and polarity before flashing; do not use
+on hardware where GPIO14 is driven by another device. Remove external SPI
+fixtures and verify supply/driver current limits before turning on all LEDs.
+GPIO12 is a boot-strapping pin. All five LEDs are commanded LOW during setup;
+hardware determines pin states before setup. No Wi-Fi, LCD, SPI or audio
 initialization is performed.
 
 ## Build and run
 
-From this directory, with PlatformIO installed:
+From the repository root:
 
 ```sh
+cd Firmware/factoryTest/component-Focused/LED
 pio run
 pio run -t upload
 pio device monitor
 ```
 
-Use a 115200 baud serial terminal with LF or CRLF line endings. Commands are
-case-insensitive. Alternatively open LED_Manual_Test/LED_Manual_Test.ino in
-Arduino IDE, choose the appropriate ESP32 board, and open Serial Monitor.
+Use a 115200 baud serial terminal with LF or CRLF endings. Commands are
+case-insensitive. Alternatively, open `LED_Manual_Test/LED_Manual_Test.ino` in
+Arduino IDE and select the appropriate ESP32 board.
+
+## Commands
 
 | Command | Behavior |
 | --- | --- |
-| LED 1 ON | Turn LAMP1 on |
-| LED 1 3 5 ON | Turn selected lamps on, leave other states unchanged |
-| LED 3 OFF | Turn only LAMP3 off |
-| LED 6 ON | Turn mute/status LED on |
-| LED ALL ON | Turn every controllable output on |
-| LED ALL OFF | Turn every controllable output off |
-| LED STATUS | Report commanded output states |
-| HELP | Print command menu |
+| `LED 0 ON` | Turn Light0 ON |
+| `LED 1 ON` | Turn Light1 ON |
+| `LED 0 2 4 ON` | Turn three selected LEDs ON |
+| `LED 2 OFF` | Turn Light2 OFF without changing the others |
+| `LED ALL ON` | Turn all five alarm LEDs ON |
+| `LED ALL OFF` | Turn all five alarm LEDs OFF |
+| `LED STATUS` | Report all five commanded states |
+| `HELP` | Print the command menu |
 
-States persist until a command changes them or the ESP32 resets. Status is
-commanded GPIO state, not a measurement of actual optical output. Invalid,
-incomplete, oversized or protected commands do not change any output.
+The LEDs retain their states until another command changes them or the device
+resets. Status reports commanded GPIO levels, not measured optical output.
+Invalid, incomplete or oversized commands leave outputs unchanged.
 
 ## Bench acceptance checklist (not yet executed)
 
-- [ ] Build and flash the standalone firmware on the intended PCB revision.
-- [ ] Confirm all controllable LEDs are off at startup.
-- [ ] Send LED 1 ON; confirm steady illumination for the full measurement.
-- [ ] Send LED 3 5 ON; confirm LAMP1 remains on.
-- [ ] Send LED 3 OFF; confirm LAMP1 and LAMP5 remain on.
-- [ ] Send LED 2 ON and LED 1 2 OFF; confirm rejection and unchanged states.
-- [ ] Send malformed and oversized commands; confirm unchanged states.
-- [ ] Verify LED ALL ON only after verifying safe simultaneous current load.
-- [ ] Send LED ALL OFF; confirm controllable LEDs turn off.
-- [ ] Reset; confirm controllable LEDs return off after setup.
-- [ ] Record board revision, supply voltage, LED combination, current and brightness.
+- [ ] Verify board mapping, compile and flash.
+- [ ] Confirm all five alarm LEDs are OFF after setup.
+- [ ] Individually turn each LED ON and OFF, including Light1 (GPIO14).
+- [ ] Send `LED 0 2 4 ON`; confirm three steady LEDs.
+- [ ] Send `LED 2 OFF`; confirm Light0 and Light4 remain ON.
+- [ ] Verify status and rejection of invalid commands (e.g. `LED 5 ON`).
+- [ ] Confirm safe simultaneous current limits; send `LED ALL ON`.
+- [ ] Confirm all five alarm LEDs remain steadily illuminated for measurement.
+- [ ] Record board revision, LED selection, supply voltage, current and brightness.
+- [ ] Send `LED ALL OFF`; confirm all five turn OFF.
+- [ ] Reset and confirm all five return OFF after setup.
 
 Reflash the normal factory-test or production firmware when finished.
