@@ -154,3 +154,6 @@ platformio_override.ini
 # *.ps
 # *.svg
 _notes/
+
+# Local Aider files
+.aider*

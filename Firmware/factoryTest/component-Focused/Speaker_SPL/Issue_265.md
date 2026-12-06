@@ -1,30 +1,59 @@
-author:	nk25719
-association:	member
-edited:	false
-status:	none
---
+# Issue #265 – Document Procedure, Measure and Correlate Sound Pressure Levels at Krake Development Locations LB, UK, Maryville, Austin
+
+Source: https://github.com/PubInv/krake/issues/265
+
+**Is your feature request related to a problem? Please describe.**
+_A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]_
+
+I am always frustrated when talking about sound without quantifying the conversation.
+ 
+**Describe the solution you'd like**
+_A clear and concise description of what you want to happen._
+
+All Krake developers need a SPL (Sound Pressure Level) meter.  Lets try to use our smart phones.
+
+A standard (described and documented)  test setup at all locations for which we compare / correlate measurements of SPL.
+
+Audio Files
+We need useful test files to put on the SD card in Krake Mini MP3 player.  
+
+1. Audio sweep at full (and possibly reduced amplitude),
+2. Steady test tones at a set of frequencies which are TBD. 
+3. White noise, pink noise.  
+4. Music. 
+5. The sound of Crake (loud, repetitive krek-krek of the male corn crake or the high-pitched "kee-krrrrr" of the dot-winged crake)
+6. Alarm sounds
+
+ 
+**Describe alternatives you've considered**
+_A clear and concise description of any alternative solutions or features you've considered._
+ 
+ Lee documented some SPL Measurement Details  in issue #124 
+
+
+## Discussion
+
+### nk25719 – 2025-11-06T19:08:56Z
+
 @courtneyludick take into consideration when working on the speaker, thank you.
---
-author:	RobertLRead
-association:	member
-edited:	false
-status:	none
---
+
+---
+
+### RobertLRead – 2026-03-22T17:21:00Z
+
 @courtneyludick do you need me to purchase a "Sound Pressure Level" meter for you?
---
-author:	courtneyludick
-association:	collaborator
-edited:	false
-status:	none
---
+
+---
+
+### courtneyludick – 2026-08-15T16:20:49Z
+
 [Krake_Audio_Test_Files.zip](https://github.com/user-attachments/files/31104663/Krake_Audio_Test_Files.zip)
 [Krake_SPL_Test_Simple.docx](https://github.com/user-attachments/files/31104662/Krake_SPL_Test_Simple.docx)
---
-author:	ForrestErickson
-association:	member
-edited:	false
-status:	none
---
+
+---
+
+### ForrestErickson – 2026-08-17T14:51:12Z
+
 ## Test Files Error
 I am not able to download the "Krake_Audio_Test_Files.zip". I get a server error.
 
@@ -33,54 +62,49 @@ I have read the "[Krake_SPL_Test_Simple.docx](https://github.com/user-attachment
 
 FYI my past test were in a confined space which would NOT meet the "Quiet space: away from walls (>1 m), so echoes don't distort the reading." requirement.  It is best we make the test in an unconfined quite space. I intend to try out of doors facing an up hill slope which will not reflect back to me.
 
---
-author:	courtneyludick
-association:	collaborator
-edited:	true
-status:	none
---
+
+---
+
+### courtneyludick – 2026-08-17T16:29:19Z
+
 updated 
 
 [Krake_SPL_Test_Simple.docx](https://github.com/user-attachments/files/31149229/Krake_SPL_Test_Simple.docx)
---
-author:	courtneyludick
-association:	collaborator
-edited:	false
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-13T15:49:47Z
+
 We experimented with the different audio files and loaded them onto the SD card and got them to play. We altered the copy_to_sd.sh script to copy the tentative list of files and carried out a tentative SPL measure in dBA on the Mengsen SPL meters in Tennesse, US & Dundee, Scotland. 
 
 At the time we were unsure of the amplitude of the test file ( Lee has since determined the 1KHz test tone is NOT at full scale) & carried out the measurement in an uncontrolled test environment approximately  1m apart .  
 Despite this 
 US0014 at 1KZh at 100% Volume is 91.5dBA
 UK001 01_1kHz_reference_tone_-6Db at 100% volume = 92.3dBA
---
-author:	courtneyludick
-association:	collaborator
-edited:	false
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-13T15:51:23Z
+
 i have uploaded a variety of test tones:
 https://drive.google.com/drive/folders/1JVA4FqjUrrfwZKrms1IXTA73Jl3OFjCY?usp=drive_link 
 the read me out lines the working principle of each copy_to_sd.sh and files required
 
---
-author:	courtneyludick
-association:	collaborator
-edited:	false
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-13T15:57:40Z
+
 Using an audio spectrum analyser ( an app made by RTA (FFT/Spectogram) available on apple and android device) we played a variety of sweeps watching for the frequency at which excessive sound occurs in the aim of identifying the exact frequency and producing a test tone at this frequency to determine where the excess noise is produced from. 
 
 US0014 set for volume at 50% and using the audio sweep the SPL meter measured 75dBA.
 UK0001 similar setup 79.2 dBA.
 
---
-author:	courtneyludick
-association:	collaborator
-edited:	false
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-14T16:42:49Z
+
 Discussion regarding eliminating/ minimising audio reflection:
 The SoundLAB / Eagle L018A speaker has a sensitivity (SPL) rating of 88 dBV/Pa (typically equivalent to 88 dB @ 1W/1m). [[1](https://audiophonicmalta.com/products/professional-audio/chassis-speakers-tweeters/soundlab-l018a)] (https://audiophonicmalta.com/products/professional-audio/chassis-speakers-tweeters/soundlab-l018a)
 Performance Profile
@@ -107,12 +131,11 @@ The Setup: Place your enclosure on a high stand or table right in the middle of 
 Microphone Placement: Position your microphone on a stand exactly 1 metre away, aligned perfectly on-axis with the centre of the speaker cone.
 How it works (Time Gating): Sound travels at roughly 343 metres per second. The direct sound from the speaker hits the microphone first. A few milliseconds later, the echo bouncing off the floor hits the microphone.
 The Software Trick: In your measurement software, you set an "impulse response gate" (a window of time). You tell the software to only look at the first 3 to 5 milliseconds of data and ignore everything after that. This completely deletes the floor reflection from your graph, leaving you with a perfectly clean, anechoic measurement down to a certain frequency limit.
---
-author:	courtneyludick
-association:	collaborator
-edited:	true
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-14T17:15:49Z
+
 SPL 
 US0014 :78.4dBA approx on ground 1m away outside volume 50%
 
@@ -129,12 +152,11 @@ noteable points:
 1688Hz
 
 <img width="1024" height="473" alt="Image" src="https://github.com/user-attachments/assets/0d26ae30-017b-46e9-b378-4f9ca3d8f076" />
---
-author:	courtneyludick
-association:	collaborator
-edited:	true
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-14T17:18:46Z
+
 open air set up Tennessee 
 
 <img width="1024" height="767" alt="Image" src="https://github.com/user-attachments/assets/4158d222-6014-4076-98c3-49cba627e418" />
@@ -154,24 +176,22 @@ wavelength at ~3cm
 
 [292-436--grs-3fr-4-spec-sheet.pdf](https://github.com/user-attachments/files/32203877/292-436--grs-3fr-4-spec-sheet.pdf)
 
---
-author:	courtneyludick
-association:	collaborator
-edited:	true
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-14T17:32:00Z
+
 action points :
 1khz reference tone - measure it at 1m outdoors
 measure with spl meter and sound analyser app
 
 
 repeat uk & indoor & outdoor
---
-author:	ForrestErickson
-association:	member
-edited:	true
-status:	none
---
+
+---
+
+### ForrestErickson – 2026-09-21T17:45:40Z
+
 ## Work On 20260921 
 
 Nagham programed an SD card and got audio sweeps and the noise file to play just like Courtny and Lee.
@@ -201,12 +221,11 @@ Notes on US0014
 This is marked as a true DF Player.
 
 
---
-author:	courtneyludick
-association:	collaborator
-edited:	true
-status:	none
---
+
+---
+
+### courtneyludick – 2026-09-21T18:22:01Z
+
 UK Test results 50% volume outside 1m distance 
 78.4dBA -79.0dBA
 Spl meter sent to peak hold 
@@ -226,12 +245,11 @@ MP3_FILES=(
     "${SRC_DIR}/tone_05_250Hz.mp3"
     "${SRC_DIR}/tone_08_500Hz.mp3"
 
---
-author:	ForrestErickson
-association:	member
-edited:	true
-status:	none
---
+
+---
+
+### ForrestErickson – 2026-09-30T19:04:00Z
+
 # Measurement Summary
 Audio sweep max measurement. 
  
@@ -272,4 +290,6 @@ Device under test on 2029???? has ??Mini MP3 player with TD5580A IC.
 | UK001   	| SPL peak hold at 1 Meter 	|            79.2         	|                      	| a1 alarm, sweep_full_-6dBFS.mp3 	|             	|           	|
 |         	|               **AVG = ** 	|             79.17        	|                      	|                                 	|             	|           	|
 |         	|                          	|                     	|                      	|                                 	|             	|           	|
---
+
+---
+
