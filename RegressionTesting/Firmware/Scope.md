@@ -56,6 +56,7 @@ Read through [GPAD_API.ino](../../Firmware/GPAD_API/GPAD_API/GPAD_API.ino) and t
 - **Malformed commands:** bad or overlong input is rejected with an error and pending alarm audio is cancelled, without changing the current alarm. An empty serial line is ignored.
 - **Settings persistence:** volume, mute duration, alarm repeat, COM port and MQTT settings survive a restart and stay within their limits.
 - **Continued alarm operation during network failure:** with Wi-Fi or the MQTT broker down, alarms from serial (and SPI where fitted) still sound, show and light up, and the device reconnects when the network returns.
+- **Works with a single input path:** the Krake must work fully in each of these setups: alarms arrive only over the COM (serial) port; alarms arrive only over SPI; and Wi-Fi is not set up at all. In each case alarms must sound, show and light up, and mute/unmute must work. A missing network or an unused input must not block start-up or delay alarm handling. These are device checks (HIL), run at each release candidate.
 
 **Decided: power-cycle and OTA.** The first pass covers basic restart, settings persistence across restart, and successful boot after an OTA update. Extensive brownout and endurance testing is deferred.
 

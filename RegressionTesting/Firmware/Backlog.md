@@ -29,6 +29,7 @@ Extends the existing pattern in [test/native/test_GPAP](../../Firmware/GPAD_API/
 Can be designed now, but not scheduled until that decision lands.
 
 - **Alarm end-to-end: MQTT in → LCD/LED/audio out → ack/dismiss/shelve.** The actual safety-relevant path, and currently nothing exercises it start to finish — top priority once this group is unblocked.
+- **Single input path ([Scope.md §2](Scope.md#2-test-categories-in-scope)).** Three runs: COM (serial) input only, SPI input only, and no Wi-Fi set up. Each run checks that the unit starts, and that alarms sound, show and light up, and that mute/unmute works.
 - **WiFi connect / AP-fallback / captive portal**, including credential reset.
 - **MQTT live broker connect/reconnect**, including switching to a custom broker.
 - **Rotary encoder driving LCD menu navigation.**
