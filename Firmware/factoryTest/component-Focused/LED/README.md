@@ -18,8 +18,8 @@ numbering.
 | 4 | Light4 | 25 |
 
 References: [PWA_REV2 schematic](../../../../PWA_REV2/PWA_REV2.kicad_sch),
-[production GPIO definitions](../../GPAD_API/GPAD_API/GPAD_HAL.h), and
-[DFPlayer BUSY definition](../../GPAD_API/GPAD_API/DFPlayer.cpp).
+[production GPIO definitions](../../../GPAD_API/GPAD_API/GPAD_HAL.h), and
+[DFPlayer BUSY definition](../../../GPAD_API/GPAD_API/DFPlayer.cpp).
 On PWA_REV2, DFPlayer BUSY is GPIO4, not GPIO14. All five alarm LED outputs
 are enabled. The mute/status LED on GPIO13 is outside this test and is not driven.
 
