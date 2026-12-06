@@ -1,6 +1,7 @@
 /*
  * Krake standalone LED diagnostic firmware - issue #622.
- * Pin mapping follows PWA_REV2 and GPAD_HAL: Light0-Light4.
+ * Version: v0.1.0 (2026-12-06).
+ * Pin mapping follows PWA_REV2; LED5 (GPIO13) is internal and not visible.
  * DFPlayer BUSY is GPIO4 on PWA_REV2, not GPIO14.
  * Use only on a verified board with this mapping; remove SPI fixtures.
  */
@@ -8,24 +9,26 @@
 #include <ctype.h>
 #include <string.h>
 
-constexpr uint8_t LED_COUNT = 5;
-constexpr uint8_t LED_PINS[LED_COUNT] = {12, 14, 27, 26, 25};
+constexpr char FIRMWARE_VERSION[] = "0.1.0";
+constexpr uint8_t LED_COUNT = 6;
+constexpr uint8_t LED_PINS[LED_COUNT] = {12, 14, 27, 26, 25, 13};
 const char* const LED_NAMES[LED_COUNT] = {
-  "Light0", "Light1", "Light2", "Light3", "Light4"
+  "LED0", "LED1", "LED2", "LED3", "LED4", "LED5 (internal, not visible)"
 };
 constexpr uint8_t ALL_MASK = (1U << LED_COUNT) - 1U;
 uint8_t onMask = 0;
 
 void printHelp() {
   Serial.println("Commands (send with Enter):");
-  Serial.println("  LED 0 ON          - turn Light0 on");
-  Serial.println("  LED 0 2 4 ON      - turn selected outputs on");
-  Serial.println("  LED 2 4 OFF       - turn selected outputs off");
-  Serial.println("  LED ALL ON        - turn all controllable outputs on");
-  Serial.println("  LED ALL OFF       - turn all controllable outputs off");
+  Serial.println("  LED 0 ON          - turn LED0 on");
+  Serial.println("  LED 0 2 4 ON      - turn selected LEDs on");
+  Serial.println("  LED 2 4 OFF       - turn selected LEDs off");
+  Serial.println("  LED ALL ON        - turn all LEDs on");
+  Serial.println("  LED ALL OFF       - turn all LEDs off");
   Serial.println("  LED STATUS        - report commanded states");
+  Serial.println("  VERSION           - show firmware version");
   Serial.println("  HELP              - show this menu");
-  Serial.println("  0-4 = Light0-Light4 (five alarm LEDs)");
+  Serial.println("  0-4 = external LEDs; 5 = internal LED (not visible)");
   Serial.println("States persist until another command or reset.");
 }
 
@@ -62,6 +65,10 @@ void handleLine(char* line) {
     printHelp();
     return;
   }
+  if (strcmp(token, "VERSION") == 0 && !strtok_r(nullptr, delim, &save)) {
+    Serial.println(FIRMWARE_VERSION);
+    return;
+  }
   if (strcmp(token, "LED") != 0) {
     Serial.println("ERR: use HELP for commands.");
     return;
@@ -83,10 +90,10 @@ void handleLine(char* line) {
     if (strcmp(token, "ALL") == 0 && mask == 0 && !all) {
       all = true;
       mask = ALL_MASK;
-    } else if (!all && token[0] >= '0' && token[0] <= '4' && token[1] == '\0') {
+    } else if (!all && token[0] >= '0' && token[0] <= '5' && token[1] == '\0') {
       mask |= 1U << (token[0] - '0');
     } else {
-      Serial.println("ERR: select LED numbers 0-4 or ALL.");
+      Serial.println("ERR: select LED numbers 0-5 or ALL.");
       return;
     }
     token = strtok_r(nullptr, delim, &save);
@@ -108,7 +115,8 @@ void setup() {
     digitalWrite(LED_PINS[i], LOW);
   }
   Serial.begin(115200);
-  Serial.println("\nKrake manual LED test - issue #622");
+  Serial.print("\nKrake manual LED test - issue #622 - v");
+  Serial.println(FIRMWARE_VERSION);
   printHelp();
   printStatus();
 }
