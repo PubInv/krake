@@ -1,0 +1,34 @@
+
+# 2026-08-03 20:40:02.128761
++y
+
+# 2026-08-03 20:40:30.796385
++give me the firmware structure of this firmware extracting the modules to use it for refactoring along with the function relations
++
+
+# 2026-08-03 20:44:07.618514
++only give me the moduels and the function call graph for the code in GPAD_API 
+
+# 2026-08-03 20:47:58.485815
++s
+
+# 2026-08-03 20:48:00.498246
++Analyze the entire repository without modifying any files.
++
++Create a call graph showing:
++1. Application entry points
++2. Module-to-module dependencies
++3. Function and class call relationships
++4. API route → service → database flow
++5. Frontend → API endpoint relationships
++6. Background tasks and external integrations
++7. Circular dependencies, dead code, and unclear execution paths
++
++Present:
++- A high-level Mermaid flowchart
++- Detailed call graphs grouped by module
++- A table of entry points and their downstream calls
++- Any relationships that cannot be confirmed statically
++
++Save the report as docs/CALL_GRAPH.md.
++Do not edit application code.
