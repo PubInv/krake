@@ -1,38 +1,31 @@
 /*
  * Krake standalone LED diagnostic firmware - issue #622.
- * Pin mapping and active-HIGH polarity follow FactoryTest_wMenu.
- * GPIO14 may be driven by DFPlayer BUSY; keep it high impedance by default.
+ * Pin mapping follows PWA_REV2 and GPAD_HAL: Light0-Light4.
+ * DFPlayer BUSY is GPIO4 on PWA_REV2, not GPIO14.
+ * Use only on a verified board with this mapping; remove SPI fixtures.
  */
 #include <Arduino.h>
 #include <ctype.h>
 #include <string.h>
 
-#ifndef KRAKE_ENABLE_LAMP2
-#define KRAKE_ENABLE_LAMP2 0
-#endif
-#if KRAKE_ENABLE_LAMP2 != 0 && KRAKE_ENABLE_LAMP2 != 1
-#error "KRAKE_ENABLE_LAMP2 must be 0 or 1"
-#endif
-
-constexpr uint8_t LED_COUNT = 6;
-constexpr uint8_t LED_PINS[LED_COUNT] = {12, 14, 27, 26, 25, 13};
+constexpr uint8_t LED_COUNT = 5;
+constexpr uint8_t LED_PINS[LED_COUNT] = {12, 14, 27, 26, 25};
 const char* const LED_NAMES[LED_COUNT] = {
-  "LAMP1", "LAMP2", "LAMP3", "LAMP4", "LAMP5", "LED_Status"
+  "Light0", "Light1", "Light2", "Light3", "Light4"
 };
 constexpr uint8_t ALL_MASK = (1U << LED_COUNT) - 1U;
-constexpr uint8_t SAFE_MASK = KRAKE_ENABLE_LAMP2 ? ALL_MASK : (ALL_MASK & ~(1U << 1));
 uint8_t onMask = 0;
 
 void printHelp() {
   Serial.println("Commands (send with Enter):");
-  Serial.println("  LED 1 ON          - turn LAMP1 on");
-  Serial.println("  LED 1 3 5 ON      - turn selected outputs on");
-  Serial.println("  LED 3 5 OFF       - turn selected outputs off");
+  Serial.println("  LED 0 ON          - turn Light0 on");
+  Serial.println("  LED 0 2 4 ON      - turn selected outputs on");
+  Serial.println("  LED 2 4 OFF       - turn selected outputs off");
   Serial.println("  LED ALL ON        - turn all controllable outputs on");
   Serial.println("  LED ALL OFF       - turn all controllable outputs off");
   Serial.println("  LED STATUS        - report commanded states");
   Serial.println("  HELP              - show this menu");
-  Serial.println("  1-5 = lamps; 6 = mute/status LED");
+  Serial.println("  0-4 = Light0-Light4 (five alarm LEDs)");
   Serial.println("States persist until another command or reset.");
 }
 
@@ -43,15 +36,14 @@ void printStatus() {
     Serial.print(" (GPIO ");
     Serial.print(LED_PINS[i]);
     Serial.print("): ");
-    if (!(SAFE_MASK & bit)) Serial.println("PROTECTED (not driven)");
-    else Serial.println((onMask & bit) ? "ON" : "OFF");
+    Serial.println((onMask & bit) ? "ON" : "OFF");
   }
 }
 
 void applyMask(uint8_t mask, bool turnOn) {
   for (uint8_t i = 0; i < LED_COUNT; ++i) {
     const uint8_t bit = 1U << i;
-    if ((mask & SAFE_MASK & bit) == 0) continue;
+    if ((mask & bit) == 0) continue;
     digitalWrite(LED_PINS[i], turnOn ? HIGH : LOW);
     if (turnOn) onMask |= bit;
     else onMask &= ~bit;
@@ -90,21 +82,17 @@ void handleLine(char* line) {
   while (token && strcmp(token, "ON") != 0 && strcmp(token, "OFF") != 0) {
     if (strcmp(token, "ALL") == 0 && mask == 0 && !all) {
       all = true;
-      mask = SAFE_MASK;
-    } else if (!all && token[0] >= '1' && token[0] <= '6' && token[1] == '\0') {
-      mask |= 1U << (token[0] - '1');
+      mask = ALL_MASK;
+    } else if (!all && token[0] >= '0' && token[0] <= '4' && token[1] == '\0') {
+      mask |= 1U << (token[0] - '0');
     } else {
-      Serial.println("ERR: select LED numbers 1-6 or ALL.");
+      Serial.println("ERR: select LED numbers 0-4 or ALL.");
       return;
     }
     token = strtok_r(nullptr, delim, &save);
   }
   if (!mask || !token || strtok_r(nullptr, delim, &save)) {
     Serial.println("ERR: expected LED <numbers|ALL> <ON|OFF>.");
-    return;
-  }
-  if (mask & ~SAFE_MASK) {
-    Serial.println("ERR: LAMP2 protected (DFPlayer BUSY). No outputs changed.");
     return;
   }
   applyMask(mask, strcmp(token, "ON") == 0);
@@ -115,10 +103,6 @@ void handleLine(char* line) {
 void setup() {
   // Do not initialize SPI, LCD, Wi-Fi, audio or other peripherals.
   for (uint8_t i = 0; i < LED_COUNT; ++i) {
-    if (!(SAFE_MASK & (1U << i))) {
-      pinMode(LED_PINS[i], INPUT); // no pull-up and no output drive
-      continue;
-    }
     digitalWrite(LED_PINS[i], LOW);
     pinMode(LED_PINS[i], OUTPUT);
     digitalWrite(LED_PINS[i], LOW);
