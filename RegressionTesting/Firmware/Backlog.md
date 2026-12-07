@@ -36,6 +36,7 @@ Can be designed now, but not scheduled until that decision lands.
 - **DFPlayer audio playback.**
 - **SPI broker mirror / SPI alarm input.**
 - **Boot-time `setup_status` self-checks** — confirm each failure flag still fires when its peripheral is actually faulted (this tests the diagnostic itself — see Scope.md §3 on why it's not a test tool).
+- **Bug checks for #605 (mute stops a long sound at once) and #606 (Wi-Fi reconnects after an outage).** Steps written in [BoardChecks.md](BoardChecks.md). #606 also has laptop tests for the retry steps.
 
 ## 3. Tests that need a powered, networked unit — blocked on deciding if that unit gets built (Scope.md §6)
 
