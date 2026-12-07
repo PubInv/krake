@@ -13,18 +13,41 @@ constexpr char FIRMWARE_VERSION[] = "0.2.0";
 #include <string.h>
 
 #include <Wire.h>
-#include <LiquidCrystal_I2C.h>
+//#include <LiquidCrystal_I2C.h>
+#include <hd44780.h>
+#include <hd44780ioClass/hd44780_I2Cexp.h>
+
+// // I2C pin assignments
+// #define I2C_SCL 22
+// #define I2C_SDA 21
+
+// // LCD I2C address and dimensions
+// #define LCD_ADDRESS 0x38
+// #define LCD_COLUMNS 16
+// #define LCD_ROWS 2
+
+// LiquidCrystal_I2C lcd(LCD_ADDRESS, LCD_COLUMNS, LCD_ROWS);
 
 // I2C pin assignments
 #define I2C_SCL 22
 #define I2C_SDA 21
 
-// LCD I2C address and dimensions
-#define LCD_ADDRESS 0x38
 #define LCD_COLUMNS 16
-#define LCD_ROWS 2
+#define LCD_ROWS    2
 
-LiquidCrystal_I2C lcd(LCD_ADDRESS, LCD_COLUMNS, LCD_ROWS);
+//hd44780_I2Cexp lcd(0x38);
+
+// Explicit PCF8574 configuration
+hd44780_I2Cexp lcd(
+    0x38,
+    I2Cexp_PCF8574,
+    0,                  // RS
+    1,                  // RW
+    2,                  // EN
+    4, 5, 6, 7,         // DB4-DB7
+    3,                  // Backlight P3
+    HIGH                // Backlight active HIGH
+);
 
 constexpr uint8_t LED_COUNT = 6;
 constexpr uint8_t LED_PINS[LED_COUNT] = { 12, 14, 27, 26, 25, 13 };
@@ -138,17 +161,29 @@ void setup() {
   printHelp();
   printStatus();
 
-  // Initialize I2C
-  Wire.begin(I2C_SDA, I2C_SCL);
+  // // Initialize I2C
+  // Wire.begin(I2C_SDA, I2C_SCL);
 
-  // Initialize LCD
-  lcd.init();
+  // // Initialize LCD
+  // lcd.init();
 
-  // Turn off backlight
-  lcd.noBacklight();
+  // // Turn off backlight
+  // lcd.noBacklight();
 
-  // Clear display
-  lcd.clear();
+  // // Clear display
+  // lcd.clear();
+
+      // Initialize I2C
+    Wire.begin(I2C_SDA, I2C_SCL);
+
+    // Initialize LCD
+    lcd.begin(LCD_COLUMNS, LCD_ROWS);
+
+    // Turn off backlight
+    lcd.noBacklight();
+
+    // Clear display
+    lcd.clear();
 }
 
 void loop() {
