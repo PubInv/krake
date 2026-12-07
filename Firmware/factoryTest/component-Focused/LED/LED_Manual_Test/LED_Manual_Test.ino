@@ -5,13 +5,29 @@
  * DFPlayer BUSY is GPIO4 on PWA_REV2, not GPIO14.
  * Use only on a verified board with this mapping; remove SPI fixtures.
  */
+
+constexpr char FIRMWARE_VERSION[] = "0.2.0";
+
 #include <Arduino.h>
 #include <ctype.h>
 #include <string.h>
 
-constexpr char FIRMWARE_VERSION[] = "0.1.0";
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// I2C pin assignments
+#define I2C_SCL 22
+#define I2C_SDA 21
+
+// LCD I2C address and dimensions
+#define LCD_ADDRESS 0x38
+#define LCD_COLUMNS 16
+#define LCD_ROWS 2
+
+LiquidCrystal_I2C lcd(LCD_ADDRESS, LCD_COLUMNS, LCD_ROWS);
+
 constexpr uint8_t LED_COUNT = 6;
-constexpr uint8_t LED_PINS[LED_COUNT] = {12, 14, 27, 26, 25, 13};
+constexpr uint8_t LED_PINS[LED_COUNT] = { 12, 14, 27, 26, 25, 13 };
 const char* const LED_NAMES[LED_COUNT] = {
   "LED0", "LED1", "LED2", "LED3", "LED4", "LED5 (internal, not visible)"
 };
@@ -19,6 +35,8 @@ constexpr uint8_t ALL_MASK = (1U << LED_COUNT) - 1U;
 uint8_t onMask = 0;
 
 void printHelp() {
+  Serial.print("\nFIRMWARE_VERSION: ");
+  Serial.println(FIRMWARE_VERSION);
   Serial.println("Commands (send with Enter):");
   Serial.println("  LED 0 ON          - turn LED0 on");
   Serial.println("  LED 0 2 4 ON      - turn selected LEDs on");
@@ -119,6 +137,18 @@ void setup() {
   Serial.println(FIRMWARE_VERSION);
   printHelp();
   printStatus();
+
+  // Initialize I2C
+  Wire.begin(I2C_SDA, I2C_SCL);
+
+  // Initialize LCD
+  lcd.init();
+
+  // Turn off backlight
+  lcd.noBacklight();
+
+  // Clear display
+  lcd.clear();
 }
 
 void loop() {
@@ -145,5 +175,5 @@ void loop() {
       }
     }
   }
-  delay(1); // yield; does not affect the latched LED outputs
+  delay(1);  // yield; does not affect the latched LED outputs
 }
