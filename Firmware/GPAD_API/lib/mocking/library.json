@@ -1,0 +1,6 @@
+{
+  "name": "mocking",
+  "description": "Laptop-only stand-ins (Arduino.h, Print, Stream, String, millis, WiFi, WiFiManager, LittleFS, Preferences) for the native unit tests. Ignored by the ESP32 build.",
+  "frameworks": "*",
+  "platforms": "*"
+}
