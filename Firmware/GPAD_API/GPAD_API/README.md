@@ -47,20 +47,20 @@ The remaining rows display the message sent by the controller with commands deta
 Summary:
 Commands fall into categories of **Alarm** and **Mute** and a **Help** message.
 Optional arguments are in [].
-Commands are case-insensitive. **A0** and **a0** are the same.
+Commands must be in lowercase. For example, use **a0**, not **A0**. Uppercase letters are not accepted right now.
 
 ### Alarm Messages
-These have the form of a letter "A" and a digit 0-5 inclusive followed optionally by text for the message.
-* A0[message for alarm level 0]
-* A1[message for alarm level 1]
-* A2[message for alarm level 2]
-* A3[message for alarm level 3]
-* A4[message for alarm level 4]
-* A5[message for alarm level 5]
+These have the form of a lowercase letter "a" and a digit 0-5 inclusive followed optionally by text for the message.
+* a0[message for alarm level 0]
+* a1[message for alarm level 1]
+* a2[message for alarm level 2]
+* a3[message for alarm level 3]
+* a4[message for alarm level 4]
+* a5[message for alarm level 5]
 
-In addition to Alarm messages writing text to the LCD, the illumination of the five LEDs is also managed.  A0 lights no LEDs, A1 through A5 light successively more LEDS vertically up the GPAD.
-There are fixed buzzer tones associated with each alarm level, A0-A5
-The "A0" alarm level turns off the LCD back light.  All other levels turn on the LCD back light.
+In addition to Alarm messages writing text to the LCD, the illumination of the five LEDs is also managed.  a0 lights no LEDs, a1 through a5 light successively more LEDS vertically up the GPAD.
+There are fixed buzzer tones associated with each alarm level, a0-a5
+The "a0" alarm level turns off the LCD back light.  All other levels turn on the LCD back light.
 Some example alarm messages:
 > a0 pseudoSerialVent Testing.  All is OK.
 > a0Uh, everything's under control. Situation normal.
@@ -69,16 +69,16 @@ Some example alarm messages:
 ### Mute Messages
 The GPAD has a buzzer which can be silenced or Muted by the API. (The user can also press a button to manage the mute state).
 Mute messages are single character messages terminated by LF.
-* S
-* U
+* s
+* u
 
-The S command **Silences** or mutes the buzzer.
-The U command **Unmutes** the buzzer.
+The s command **Silences** or mutes the buzzer.
+The u command **Unmutes** the buzzer.
 
 ### Help
-* H
+* h
 
-The **H** message is single character messages terminated by LF.
+The **h** message is single character messages terminated by LF.
 The device will return a message out the serial port with help instructions.
 Screen shot of the help message.
 ![image](https://user-images.githubusercontent.com/5836181/200066531-264861f6-eaba-42e5-be05-d8b6f6640e94.png)
