@@ -25,6 +25,14 @@ public:
 
     virtual ~Print() {}
 
+    // Single-byte output. Classes such as the firmware's LCDWrapper override
+    // this; by default the byte is recorded like any other output.
+    virtual size_t write(uint8_t b)
+    {
+        output += static_cast<char>(b);
+        return 1;
+    }
+
     void print(const char *text) { output += (text != nullptr) ? text : ""; }
     void print(const String &text) { output += text.c_str(); }
     void print(char c) { output += c; }

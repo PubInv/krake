@@ -19,13 +19,28 @@
 #include "Print.h"
 #include "Stream.h"
 
+typedef uint8_t byte;
+
 unsigned long millis();
 void delay(unsigned long ms);
+
+// On the ESP32, yield() lets background tasks run. On a laptop it does nothing.
+inline void yield() {}
+
+// Arduino's constrain(): keep a value between a lower and upper limit.
+#ifndef constrain
+#define constrain(value, low, high) ((value) < (low) ? (low) : ((value) > (high) ? (high) : (value)))
+#endif
 
 // No real pins on a laptop: every pin reads low.
 inline int digitalRead(uint8_t) { return 0; }
 
 // Stand-in for the ESP32 USB serial port. Output is recorded, not sent.
 extern Stream Serial;
+
+// Stand-in for the ESP32 hardware UARTs (COM port). Behaves like any Stream.
+class HardwareSerial : public Stream
+{
+};
 
 #endif
