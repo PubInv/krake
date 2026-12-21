@@ -8,7 +8,7 @@ This is a living set of docs, built incrementally, small pieces at a time — sc
 
 | Subsystem | Status | Docs |
 | --- | --- | --- |
-| Firmware | Scope in progress | [Firmware/README.md](Firmware/README.md) |
+| Firmware | Laptop tests and board checklist written; first board run pending | [Firmware/README.md](Firmware/README.md) |
 | Hardware | Not started | — |
 
 More sections get added here as we pick up each subsystem. Nothing beyond Firmware is in scope yet.
@@ -21,4 +21,4 @@ More sections get added here as we pick up each subsystem. Nothing beyond Firmwa
 
 ## Current focus
 
-Firmware regression testing, complete firmware coverage. See [Firmware/README.md](Firmware/README.md) — currently working through **scope** (what's in/out, one-time vs. repeated tests, relationship to the existing factory test) before any test content is written.
+Firmware regression testing, complete firmware coverage. See [Firmware/README.md](Firmware/README.md) for what is done and what is next. The laptop tests and the board checklist are written; the next step is the first full run on a real Krake.
