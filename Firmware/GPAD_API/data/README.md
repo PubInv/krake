@@ -18,8 +18,8 @@ Main cleanup:
 - Shared navigation in `js/common.js`
 - Shared API helpers in `js/common.js`
 - Shared browser broker defaults in `js/common.js`
-- Browser MQTT connections can select Krake PubInv or a custom broker, stop automatic retries after an authorization rejection, and optionally clear retained alarm messages
-- Device MQTT settings persist a selectable Krake PubInv profile or custom broker host, username, and write-only password
+- Browser MQTT connections can select Shiftr Public or a custom broker, stop automatic retries after an authorization rejection, and optionally clear retained alarm messages
+- Device MQTT settings persist a selectable Shiftr Public profile or custom broker host, username, and write-only password
 - Operator sound defaults persist volume and mute duration across device restarts
 - Navigation points directly to the HTML files stored in this bundle
 - PMD topics are loaded from `/settings-data`

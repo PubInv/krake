@@ -2034,7 +2034,7 @@ bool alarmActionSelectorHandlePress()
       if (lcdPageOption == 0)
       {
         resetLcdUiToMainPage();
-        showActionFeedback(selectMqttBrokerProfile(0, true) ? "Krake broker" : "Save failed");
+        showActionFeedback(selectMqttBrokerProfile(0, true) ? "Shiftr Public" : "Save failed");
       }
       else if (lcdPageOption == 1)
       {
@@ -2262,7 +2262,7 @@ void renderWifiPage(char rows[LCD_ROWS][LCD_COLS + 1])
 void renderBrokerPage(char rows[LCD_ROWS][LCD_COLS + 1])
 {
   formatFullRow(rows[0], "Broker:%s", activeMqttBrokerLabel());
-  formatFullRow(rows[1], "%cKrake PubInv", lcdPageOption == 0 ? '>' : ' ');
+  formatFullRow(rows[1], "%cShiftr Public", lcdPageOption == 0 ? '>' : ' ');
   formatFullRow(rows[2], "%cCustom%s", lcdPageOption == 1 ? '>' : ' ', customMqttBrokerConfigured() ? "" : " (web)");
   formatFullRow(rows[3], "%cBack", lcdPageOption == 2 ? '>' : ' ');
 }

@@ -14,7 +14,7 @@ function applyBrokerProfile() {
     $('brokerUrl').value = '';
     $('username').value = '';
   }
-  $('password').value = '';
+  $('password').value = profile === 'krake' ? 'public' : '';
 }
 function loadBrokerDefaults() {
   $('brokerEmbed').src = KrakeUI.mqttBroker.embedUrl;
@@ -134,7 +134,7 @@ function connect() {
     return;
   }
   if (!password && $('brokerProfile').value === 'krake') {
-    log('Krake PubInv broker password is required before connecting.');
+    log('Shiftr Public broker password is required before connecting.');
     $('password').focus();
     return;
   }

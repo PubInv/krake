@@ -1,10 +1,10 @@
 (function () {
   const mqttBroker = Object.freeze({
-    hostname: 'krakepubinv.cloud.shiftr.io',
-    wssUrl: 'wss://krakepubinv.cloud.shiftr.io',
-    embedUrl: 'https://krakepubinv.cloud.shiftr.io/embed?widgets=1',
-    username: 'krakepubinv',
-    profiles: [{ id: 'krake', label: 'Krake PubInv', wssUrl: 'wss://krakepubinv.cloud.shiftr.io', username: 'krakepubinv' }, { id: 'custom', label: 'Custom broker' }]
+    hostname: 'public.cloud.shiftr.io',
+    wssUrl: 'wss://public.cloud.shiftr.io',
+    embedUrl: 'https://public.cloud.shiftr.io/embed?widgets=1',
+    username: 'public',
+    profiles: [{ id: 'krake', label: 'Shiftr Public', wssUrl: 'wss://public.cloud.shiftr.io', username: 'public' }, { id: 'custom', label: 'Custom broker' }]
   });
   const navSections = [
     {

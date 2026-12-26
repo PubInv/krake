@@ -321,7 +321,7 @@ result actionWifiStatus(eventMask e)
   return proceed;
 }
 
-result actionBrokerKrake(eventMask e)
+result actionBrokerPublic(eventMask e)
 {
   if (e == eventMask::enterEvent)
   {
@@ -329,7 +329,7 @@ result actionBrokerKrake(eventMask e)
     menu_just_exited = false;
     Menu::doExit();
     resetLcdUiToMainPage();
-    showActionFeedback(selectMqttBrokerProfile(0, true) ? "Krake broker" : "Save failed");
+    showActionFeedback(selectMqttBrokerProfile(0, true) ? "Shiftr Public" : "Save failed");
     requestAlarmRefresh(&Serial, false);
   }
   return proceed;
@@ -398,7 +398,7 @@ MENU(wifiMenu, "WiFi", Menu::doNothing, Menu::noEvent, Menu::wrapStyle,
 );
 
 MENU(brokerMenu, "Broker", Menu::doNothing, Menu::noEvent, Menu::wrapStyle,
-  OP("Krake PubInv", actionBrokerKrake, enterEvent),
+  OP("Shiftr Public", actionBrokerPublic, enterEvent),
   OP("Saved Custom", actionBrokerCustom, enterEvent),
   OP("Back", actionBack, enterEvent)
 );
