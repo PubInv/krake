@@ -193,19 +193,19 @@ WifiOTA::Manager wifiManager(WiFi, debugSerial);
 #endif
 
 // MQTT Broker
-const char *const KRAKE_MQTT_BROKER_NAME = "krakepubinv.cloud.shiftr.io";
-const char *const KRAKE_MQTT_USER = "krakepubinv";
-const char *const KRAKE_MQTT_PASSWORD = "DlDmkWjp4I4kgDcA";
+const char *const DEFAULT_MQTT_BROKER_NAME = "public.cloud.shiftr.io";
+const char *const DEFAULT_MQTT_USER = "public";
+const char *const DEFAULT_MQTT_PASSWORD = "public";
 const uint16_t MQTT_BROKER_PORT = 1883;
 const size_t MQTT_BROKER_MAX_LEN = 64;
 const size_t MQTT_USER_MAX_LEN = 64;
 const size_t MQTT_PASSWORD_MAX_LEN = 96;
 enum MqttBrokerProfile : uint8_t
 {
-  MQTT_BROKER_KRAKE_PUBINV = 0,
+  MQTT_BROKER_SHIFTR_PUBLIC = 0,
   MQTT_BROKER_CUSTOM = 1,
 };
-MqttBrokerProfile mqttBrokerProfile = MQTT_BROKER_KRAKE_PUBINV;
+MqttBrokerProfile mqttBrokerProfile = MQTT_BROKER_SHIFTR_PUBLIC;
 char customMqttBrokerName[MQTT_BROKER_MAX_LEN] = {0};
 char customMqttUser[MQTT_USER_MAX_LEN] = {0};
 char customMqttPassword[MQTT_PASSWORD_MAX_LEN] = {0};
@@ -405,22 +405,22 @@ void publishOnLineMsg(void)
 
 const char *activeMqttBrokerName()
 {
-  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? customMqttBrokerName : KRAKE_MQTT_BROKER_NAME;
+  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? customMqttBrokerName : DEFAULT_MQTT_BROKER_NAME;
 }
 
 const char *activeMqttUser()
 {
-  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? customMqttUser : KRAKE_MQTT_USER;
+  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? customMqttUser : DEFAULT_MQTT_USER;
 }
 
 const char *activeMqttPassword()
 {
-  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? customMqttPassword : KRAKE_MQTT_PASSWORD;
+  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? customMqttPassword : DEFAULT_MQTT_PASSWORD;
 }
 
 const char *activeMqttBrokerLabel()
 {
-  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? "Custom" : "Krake PubInv";
+  return mqttBrokerProfile == MQTT_BROKER_CUSTOM ? "Custom" : "Shiftr Public";
 }
 
 const char *connectedMqttBroker()
@@ -452,10 +452,10 @@ void loadMqttBrokerPreferences()
   String broker = prefs.getString(MQTT_PREF_BROKER, "");
   String user = prefs.getString(MQTT_PREF_USER, "");
   String password = prefs.getString(MQTT_PREF_PASSWORD, "");
-  const uint8_t profile = prefs.getUChar(MQTT_PREF_PROFILE, MQTT_BROKER_KRAKE_PUBINV);
+  const uint8_t profile = prefs.getUChar(MQTT_PREF_PROFILE, MQTT_BROKER_SHIFTR_PUBLIC);
   prefs.end();
   configureCustomMqttBroker(broker, user, password);
-  mqttBrokerProfile = (profile == MQTT_BROKER_CUSTOM && customMqttBrokerConfigured()) ? MQTT_BROKER_CUSTOM : MQTT_BROKER_KRAKE_PUBINV;
+  mqttBrokerProfile = (profile == MQTT_BROKER_CUSTOM && customMqttBrokerConfigured()) ? MQTT_BROKER_CUSTOM : MQTT_BROKER_SHIFTR_PUBLIC;
 }
 
 bool normalizeMqttBrokerName(const String &broker, String &normalized)
@@ -1328,9 +1328,9 @@ bool applyBrokerSetting(const String &broker)
   {
     return false;
   }
-  if (normalized.equalsIgnoreCase(KRAKE_MQTT_BROKER_NAME) || normalized.equalsIgnoreCase("Krake PubInv"))
+  if (normalized.equalsIgnoreCase(DEFAULT_MQTT_BROKER_NAME) || normalized.equalsIgnoreCase("Shiftr Public"))
   {
-    mqttBrokerProfile = MQTT_BROKER_KRAKE_PUBINV;
+    mqttBrokerProfile = MQTT_BROKER_SHIFTR_PUBLIC;
     return true;
   }
   if (customMqttBrokerConfigured() && normalized.equalsIgnoreCase(customMqttBrokerName))
@@ -1918,7 +1918,7 @@ void setupOTA()
               {
                 String profile = request->getParam("brokerProfile", true)->value();
                 profile.trim(); profile.toLowerCase();
-                if (profile == "krake") mqttBrokerProfile = MQTT_BROKER_KRAKE_PUBINV;
+                if (profile == "krake") mqttBrokerProfile = MQTT_BROKER_SHIFTR_PUBLIC;
                 else if (profile == "custom" && customMqttBrokerConfigured()) mqttBrokerProfile = MQTT_BROKER_CUSTOM;
                 else errorMessage += "invalid brokerProfile;";
               }
