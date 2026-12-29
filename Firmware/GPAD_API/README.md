@@ -1,3 +1,5 @@
+New to the Krake firmware? Start with [GETTING_STARTED.md](GETTING_STARTED.md), a step-by-step guide from a fresh computer to a running Krake.
+
 # Building
 
 ## PlatformIO IDE (Visual Studio Code Extension)
