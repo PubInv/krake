@@ -1,0 +1,76 @@
+name: GPAD firmware checks
+
+# Runs on every PR that touches the GPAD_API firmware, and on pushes to main.
+# Two jobs, both must pass:
+#   native-tests - the laptop (host) unit tests: pio test -e native
+#   esp32-build  - the shipping firmware still compiles: pio run -e esp32dev
+# See RegressionTesting/Firmware/Scope.md section 4.
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "Firmware/GPAD_API/**"
+      - ".github/workflows/gpad-firmware-checks.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "Firmware/GPAD_API/**"
+      - ".github/workflows/gpad-firmware-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpad-firmware-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: Firmware/GPAD_API
+
+jobs:
+  native-tests:
+    name: Native unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-native-${{ runner.os }}-${{ hashFiles('Firmware/GPAD_API/platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Run native tests
+        run: pio test -e native
+
+  esp32-build:
+    name: ESP32 firmware build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-esp32-${{ runner.os }}-${{ hashFiles('Firmware/GPAD_API/platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build firmware
+        run: pio run -e esp32dev
